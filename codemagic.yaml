@@ -1,0 +1,15 @@
+workflows:
+  ipa:
+    name: Build IPA
+    instance_type: mac_mini_m2
+    scripts:
+      - |
+        set -e
+        unzip -o wirdi-ios.zip
+        mkdir -p Payload/Wirdi.app
+        xcrun -sdk iphoneos swiftc -target arm64-apple-ios15.0 -parse-as-library src/App.swift -o Payload/Wirdi.app/Wirdi
+        cp src/Info.plist src/index.html src/*.png Payload/Wirdi.app/
+        zip -r Wirdi-unsigned.ipa Payload
+    artifacts:
+      - Wirdi-unsigned.ipa
+    
